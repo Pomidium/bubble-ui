@@ -18,7 +18,7 @@ function applyTheme(){bubbleStyle.textContent=themeCSS();try{localStorage.setIte
  if(saveURL)URL.revokeObjectURL(saveURL);saveURL=URL.createObjectURL(new Blob([mixedCSS()],{type:'text/css'}));for(const a of all('a[download]'))if(a.getAttribute('href')==='bubble.css'||a.download==='bubble.css'){a.download='bubble.css';a.href=saveURL}
 }
 function showTraits(){const mix=values(scope),local=layers[scope]||{},meta=components.find(c=>c.id===scope);$('#scope').value=scope;$('#motion').value=mix.mode;
- for(const k of axes){const input=$('#trait-'+k);input.value=mix[k];input.parentElement.hidden=!!meta&&!meta.traits.axes.includes(k);input.disabled=k==='pulse'&&mix.mode==='off';$('#val-'+k).value=mix[k]+'%';input.previousElementSibling.classList.toggle('modified',scope!=='all'&&k in local)}
+ for(const k of axes){const input=$('#trait-'+k);input.value=mix[k];input.style.setProperty('--fill',mix[k]+'%');input.parentElement.hidden=!!meta&&!meta.traits.axes.includes(k);input.disabled=k==='pulse'&&mix.mode==='off';$('#val-'+k).value=mix[k]+'%';input.previousElementSibling.classList.toggle('modified',scope!=='all'&&k in local)}
  $('#restore').textContent=scope==='all'?'Reset all':'Inherit';$('#traitHint').textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?'Motion paused by your system.':scope==='all'?`${Object.keys(layers).filter(k=>k!=='all').length} custom mixes · local settings take priority.`:`${meta.title} · ${layers[scope]?'custom mix':'using library settings'}`;
 }
 function change(patch){layers[scope]={...layers[scope],...patch};applyTheme();showTraits()}

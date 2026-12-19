@@ -9,3 +9,5 @@ Browse 12 components, explore their relationships and adjust transparency, curva
 - Agents: start with `DESIGN.md` and traverse the `related` and `placement` fields in `components.json`.
 
 After changing the registry, placement rules, JSX, guide or component CSS, run `node refresh.cjs` to update the offline exports.
+
+The workbench uses Inter, bundled for offline use under the [SIL Open Font License](fonts/OFL.txt). The reusable components also work with system fonts.
