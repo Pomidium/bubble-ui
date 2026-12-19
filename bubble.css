@@ -44,3 +44,17 @@
 .bu-well:is([aria-selected=true],.is-selected){background:linear-gradient(#89eeef,#42bec6);box-shadow:inset 0 0 0 2px #e2ffff,inset 0 -4px 6px #166d788c,0 2px 4px #1e6a7766}
 .bu-well:is([aria-selected=true],.is-selected):after{content:'✓';display:grid;place-items:center;position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(ellipse 70% 45% at 45% 18%,#fffef0cf,transparent),linear-gradient(#d5ff91,#59ee63 75%,#a9ff81);border:1px solid #efffd1;color:#116941;font:700 17px/1 system-ui;box-shadow:0 1px 4px #15564880,inset 0 0 3px #298e52;pointer-events:none}
 .rp-pill{background:var(--film),var(--shine),linear-gradient(#edffff,color-mix(in srgb,#8bf6f5 calc(100% - 39% * var(--g)),transparent) 55%,color-mix(in srgb,#51d8df calc(100% - 55% * var(--g)),transparent));border-color:#dfffff;box-shadow:var(--lift),inset 0 1px 3px #fff,0 2px 2px #21677366;color:#064b6b}
+
+/* Composable parts. Use rp on the root. No tag or behavior is implied. */
+.bu-row{display:inline-flex;align-items:center;gap:8px}
+.bu-stack{display:inline-grid;justify-items:center;gap:4px}
+.bu-center{display:inline-grid;place-items:center}
+.bu-cap{border-radius:var(--cap);padding:9px 16px}
+.bu-disc{inline-size:var(--bu-size,44px);aspect-ratio:1;border-radius:50%;padding:0}
+.bu-surface{background:var(--clear);border:1px solid var(--rim);box-shadow:var(--bead),var(--lift);backdrop-filter:blur(calc(6px * var(--g)))}
+.bu-dot{display:inline-block;flex:none;width:var(--bu-dot,12px);aspect-ratio:1;border-radius:50%;background:var(--film),linear-gradient(#fff6,transparent 70%),var(--bu-light,var(--blue));box-shadow:inset 0 -1px 3px #1234,0 1px 2px #1243}
+.bu-number{font-variant-numeric:tabular-nums;text-align:end}
+.bu-toggle[aria-pressed=true]{background:var(--film),#b2efff;border-color:var(--blue);box-shadow:inset 0 2px 5px #03648d44}
+.bu-toggle[aria-pressed=true] .bu-dot{--bu-light:#24914b}
+.bu-toggle[aria-pressed=false] .bu-dot{--bu-light:#8395a2}
+.bu-toggle[aria-pressed=false] .bu-dot::after{content:'';display:block;width:100%;height:2px;background:#273b54;rotate:-45deg;position:relative;top:45%}

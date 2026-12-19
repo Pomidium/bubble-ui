@@ -1,0 +1,1231 @@
+{
+  "version": 1,
+  "unit": "px",
+  "parameterRange": [
+    0,
+    1
+  ],
+  "parameters": {
+    "aero": {
+      "css": "--aero",
+      "default": 0.45,
+      "formula": "lift px = 1 + 4a; blur px = 2 + 9a; shadow alpha = .06 + .18a"
+    },
+    "glass": {
+      "css": "--bubble-glass",
+      "default": 0.38,
+      "formula": "backdrop blur px = 6g on raised faces"
+    },
+    "round": {
+      "css": "--bubble-round",
+      "default": 0.86,
+      "formula": "cap radius px = min(6 + 29r, width/2, height/2); discs stay circular"
+    },
+    "pulse": {
+      "css": "--bubble-pulse",
+      "default": 0.22,
+      "formula": "peak scale = (1 + .075p, 1 + .095p); minimum = 1 - .022p"
+    }
+  },
+  "parts": {
+    "base": {
+      "axis": "foundation",
+      "rule": "One root. Supplies type, color, material variables, focus and motion.",
+      "className": "rp",
+      "children": [
+        "type",
+        "focus",
+        "pulse"
+      ],
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "orb",
+        "tabs",
+        "field",
+        "range",
+        "tag",
+        "clock",
+        "dots",
+        "fold",
+        "dock"
+      ]
+    },
+    "type": {
+      "axis": "typography",
+      "rule": "Inter or system sans, medium labels. Keep glyph opacity independent of glass.",
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "orb",
+        "tabs",
+        "field",
+        "range",
+        "tag",
+        "clock",
+        "dots",
+        "fold",
+        "dock"
+      ]
+    },
+    "focus": {
+      "axis": "interaction",
+      "rule": "Preserve keyboard focus and a visible ring. Never put a second control inside a link or button.",
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "orb",
+        "tabs",
+        "field",
+        "range",
+        "tag",
+        "clock",
+        "dots",
+        "fold",
+        "dock"
+      ]
+    },
+    "pulse": {
+      "axis": "motion",
+      "rule": "Decorative scale, never reflow. Respect reduced motion. Do not pulse while dragging a range.",
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "orb",
+        "tabs",
+        "field",
+        "range",
+        "tag",
+        "clock",
+        "dots",
+        "fold",
+        "dock"
+      ]
+    },
+    "row": {
+      "axis": "layout",
+      "rule": "Place adjacent peers on one line; allow wrapping in constrained containers.",
+      "className": "bu-row",
+      "usedBy": [
+        "tile",
+        "switch",
+        "tabs",
+        "field",
+        "tag",
+        "dots"
+      ]
+    },
+    "stack": {
+      "axis": "layout",
+      "rule": "Preview above caption. Use for a single vertical reading order.",
+      "className": "bu-stack",
+      "usedBy": [
+        "tile",
+        "clock",
+        "fold"
+      ]
+    },
+    "center": {
+      "axis": "layout",
+      "rule": "Center one glyph in both dimensions.",
+      "className": "bu-center",
+      "usedBy": [
+        "pill",
+        "orb",
+        "dock"
+      ]
+    },
+    "flanks": {
+      "axis": "layout",
+      "rule": "Keep navigation at both edges and information in the middle.",
+      "usedBy": [
+        "dock"
+      ]
+    },
+    "setting": {
+      "axis": "layout",
+      "rule": "Label, input, output in that order. Give remaining space to the input.",
+      "className": "rp-setting",
+      "usedBy": []
+    },
+    "dependent": {
+      "axis": "layout",
+      "rule": "Indent the controlled group 16px. Disable unavailable fields in place.",
+      "className": "rp-dependent",
+      "usedBy": []
+    },
+    "toolbar": {
+      "axis": "layout",
+      "rule": "Local actions, trailing group pushed to the far edge.",
+      "className": "rp-tools",
+      "usedBy": []
+    },
+    "commands": {
+      "axis": "layout",
+      "rule": "Align commit and alternate actions at the trailing edge of their scope.",
+      "className": "rp-commands",
+      "usedBy": []
+    },
+    "split": {
+      "axis": "layout",
+      "rule": "Source aside beside a flexible work area. Wrap when narrow.",
+      "className": "rp-split",
+      "usedBy": []
+    },
+    "cap": {
+      "axis": "shape",
+      "rule": "Content-width rounded body; inset 9px by 16px.",
+      "className": "bu-cap",
+      "usedBy": [
+        "pill",
+        "tabs",
+        "field",
+        "tag",
+        "fold"
+      ]
+    },
+    "disc": {
+      "axis": "shape",
+      "rule": "Equal axes. Default diameter 44px, override --bu-size.",
+      "className": "bu-disc",
+      "usedBy": [
+        "switch",
+        "orb",
+        "range",
+        "dots",
+        "dock"
+      ]
+    },
+    "panel": {
+      "axis": "shape",
+      "rule": "Rounded rectangle that follows its contents. Inner radius approximately outer radius minus inset.",
+      "usedBy": [
+        "tile"
+      ]
+    },
+    "track": {
+      "axis": "shape",
+      "rule": "Long axis is the value axis. Keep endpoints stable.",
+      "usedBy": [
+        "switch",
+        "range"
+      ]
+    },
+    "thumb": {
+      "axis": "indicator",
+      "rule": "Movable handle tied to input value. Keep native dragging.",
+      "usedBy": [
+        "switch",
+        "range"
+      ]
+    },
+    "arch": {
+      "axis": "shape",
+      "rule": "Shallow convex top with one accent line.",
+      "usedBy": [
+        "dock"
+      ]
+    },
+    "film": {
+      "axis": "optics",
+      "rule": "Top reflection and faint lower tint. CSS var(--film).",
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "gloss": {
+      "axis": "optics",
+      "rule": "Light from above. CSS var(--shine); driven by Aero.",
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "orb",
+        "tabs",
+        "field",
+        "range",
+        "tag",
+        "dots",
+        "fold",
+        "dock"
+      ]
+    },
+    "tint": {
+      "axis": "optics",
+      "rule": "Tint the body, never the foreground. CSS var(--ice).",
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "glass": {
+      "axis": "material",
+      "rule": "Layer film then gloss over a tinted body. CSS var(--clear).",
+      "children": [
+        "film",
+        "gloss",
+        "tint"
+      ],
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "rim": {
+      "axis": "optics",
+      "rule": "One pale inner edge, thin contrasting outer edge. CSS var(--rim) and var(--bead).",
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "lift": {
+      "axis": "depth",
+      "rule": "Inset top highlight and small downward shadow. CSS var(--lift).",
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "raised": {
+      "axis": "material",
+      "rule": "A glass face with a rim and lift. Combine with exactly one outer shape.",
+      "className": "bu-surface",
+      "children": [
+        "glass",
+        "rim",
+        "lift"
+      ],
+      "usedBy": [
+        "tile",
+        "pill",
+        "orb",
+        "tabs",
+        "field",
+        "tag",
+        "fold",
+        "dock"
+      ]
+    },
+    "window": {
+      "axis": "material",
+      "rule": "One translucent workspace over scenery, not a window per item.",
+      "className": "bu-window",
+      "children": [
+        "panel",
+        "rim"
+      ],
+      "usedBy": []
+    },
+    "well": {
+      "axis": "material",
+      "rule": "Recess the preview only. Use is-selected with real selection semantics.",
+      "className": "bu-well",
+      "children": [
+        "panel",
+        "gloss"
+      ],
+      "usedBy": []
+    },
+    "dot": {
+      "axis": "indicator",
+      "rule": "Small illuminated bead, --bu-dot diameter and --bu-light color. Pair with text or a noncolor cue.",
+      "className": "bu-dot",
+      "children": [
+        "film"
+      ],
+      "usedBy": [
+        "tag"
+      ]
+    },
+    "number": {
+      "axis": "typography",
+      "rule": "Tabular numerals for changing values.",
+      "className": "bu-number",
+      "usedBy": [
+        "clock"
+      ]
+    },
+    "label": {
+      "axis": "content",
+      "rule": "Visible, stable and specific name.",
+      "usedBy": [
+        "tile",
+        "pill",
+        "switch",
+        "tabs",
+        "field",
+        "tag",
+        "clock",
+        "dots",
+        "fold"
+      ]
+    },
+    "glyph": {
+      "axis": "content",
+      "rule": "Hide decorative SVG from assistive technology. Name icon-only controls on the control.",
+      "usedBy": [
+        "orb",
+        "field",
+        "dock"
+      ]
+    },
+    "art": {
+      "axis": "content",
+      "rule": "16:9 preview. Use unique paint IDs when repeated.",
+      "usedBy": [
+        "tile"
+      ]
+    },
+    "count": {
+      "axis": "content",
+      "rule": "Short secondary number, never the only label.",
+      "usedBy": [
+        "tile"
+      ]
+    },
+    "body": {
+      "axis": "content",
+      "rule": "Secondary content; no competing primary action.",
+      "usedBy": [
+        "fold",
+        "dock"
+      ]
+    },
+    "binary": {
+      "axis": "state",
+      "rule": "Two states. Derive visuals and accessible state from a single value.",
+      "usedBy": [
+        "switch",
+        "fold"
+      ]
+    },
+    "exclusive": {
+      "axis": "state",
+      "rule": "One value from a finite set. Assign one unique radio group name per instance.",
+      "usedBy": [
+        "tabs",
+        "dots"
+      ]
+    },
+    "bounded": {
+      "axis": "state",
+      "rule": "Clamp and snap a number to the permitted range.",
+      "usedBy": [
+        "range"
+      ]
+    },
+    "text": {
+      "axis": "state",
+      "rule": "String including the empty string. Clearing restores the collection.",
+      "usedBy": [
+        "field"
+      ]
+    },
+    "instant": {
+      "axis": "state",
+      "rule": "Fire once on activation. No persistent pressed state.",
+      "usedBy": [
+        "pill",
+        "orb"
+      ]
+    },
+    "reflect": {
+      "axis": "state",
+      "rule": "Read-only view of a supplied value.",
+      "usedBy": [
+        "tag",
+        "clock"
+      ]
+    },
+    "command": {
+      "axis": "behavior",
+      "rule": "button type=button; native Enter/Space activation.",
+      "children": [
+        "instant"
+      ],
+      "usedBy": [
+        "pill",
+        "orb"
+      ]
+    },
+    "navigate": {
+      "axis": "behavior",
+      "rule": "a with real href; preserve native navigation.",
+      "usedBy": [
+        "tile",
+        "dock"
+      ]
+    },
+    "preference": {
+      "axis": "behavior",
+      "rule": "Labeled checkbox with role=switch. Read checked on change.",
+      "children": [
+        "binary"
+      ],
+      "usedBy": [
+        "switch"
+      ]
+    },
+    "latch": {
+      "axis": "behavior",
+      "rule": "button type=button with stable name and aria-pressed. Update aria-pressed on click.",
+      "className": "bu-toggle",
+      "children": [
+        "binary"
+      ],
+      "usedBy": []
+    },
+    "reveal": {
+      "axis": "behavior",
+      "rule": "details with summary first. Use native open/toggle, not checked.",
+      "children": [
+        "binary"
+      ],
+      "usedBy": [
+        "fold"
+      ]
+    },
+    "choose": {
+      "axis": "behavior",
+      "rule": "Labeled native radios. Arrow keys select. Do not call them ARIA tabs.",
+      "children": [
+        "exclusive"
+      ],
+      "usedBy": [
+        "tabs",
+        "dots"
+      ]
+    },
+    "adjust": {
+      "axis": "behavior",
+      "rule": "Labeled input type=range. Read valueAsNumber on input.",
+      "children": [
+        "bounded"
+      ],
+      "usedBy": [
+        "range"
+      ]
+    },
+    "find": {
+      "axis": "behavior",
+      "rule": "Labeled input type=search; filter on input.",
+      "children": [
+        "text"
+      ],
+      "usedBy": [
+        "field"
+      ]
+    },
+    "announce": {
+      "axis": "behavior",
+      "rule": "role=status, polite updates for meaningful changes.",
+      "children": [
+        "reflect"
+      ],
+      "usedBy": [
+        "tag"
+      ]
+    },
+    "time": {
+      "axis": "behavior",
+      "rule": "time with paired machine-readable datetime. Do not announce every tick.",
+      "children": [
+        "reflect"
+      ],
+      "usedBy": [
+        "clock"
+      ]
+    },
+    "destinations": {
+      "axis": "behavior",
+      "rule": "Named nav landmark with independent anchors.",
+      "children": [
+        "navigate"
+      ],
+      "usedBy": [
+        "dock"
+      ]
+    },
+    "handle": {
+      "axis": "motif",
+      "rule": "Track plus one moving thumb. Position depends on the state model.",
+      "children": [
+        "track",
+        "thumb"
+      ],
+      "usedBy": [
+        "switch",
+        "range"
+      ]
+    },
+    "beacon": {
+      "axis": "motif",
+      "rule": "An indicator and its text, not a standalone action.",
+      "children": [
+        "row",
+        "dot",
+        "label"
+      ],
+      "usedBy": [
+        "tag"
+      ]
+    },
+    "medallion": {
+      "axis": "motif",
+      "rule": "Centered icon with a circular glass hit surface.",
+      "children": [
+        "disc",
+        "center",
+        "raised",
+        "glyph"
+      ],
+      "usedBy": [
+        "dock"
+      ]
+    }
+  },
+  "recipes": {
+    "tile": {
+      "behavior": "navigate",
+      "shape": "panel",
+      "layout": "stack",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "preview",
+          "art"
+        ],
+        [
+          "caption",
+          "row",
+          "label",
+          "count"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-stack",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "navigate",
+        "panel",
+        "stack",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "art",
+        "row",
+        "label",
+        "count"
+      ]
+    },
+    "pill": {
+      "behavior": "command",
+      "shape": "cap",
+      "layout": "center",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "title",
+          "label"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-cap",
+        "bu-center",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "command",
+        "instant",
+        "cap",
+        "center",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "label"
+      ]
+    },
+    "switch": {
+      "behavior": "preference",
+      "shape": null,
+      "layout": "row",
+      "face": [],
+      "slots": [
+        [
+          "control",
+          "handle",
+          "gloss",
+          "disc"
+        ],
+        [
+          "title",
+          "label"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-row"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "preference",
+        "binary",
+        "row",
+        "handle",
+        "track",
+        "thumb",
+        "gloss",
+        "disc",
+        "label"
+      ]
+    },
+    "orb": {
+      "behavior": "command",
+      "shape": "disc",
+      "layout": "center",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "symbol",
+          "glyph"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-disc",
+        "bu-center",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "command",
+        "instant",
+        "disc",
+        "center",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "glyph"
+      ]
+    },
+    "tabs": {
+      "behavior": "choose",
+      "shape": "cap",
+      "layout": "row",
+      "face": [],
+      "slots": [
+        [
+          "option[]",
+          "cap",
+          "label"
+        ],
+        [
+          "active",
+          "raised"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-cap",
+        "bu-row"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "choose",
+        "exclusive",
+        "cap",
+        "row",
+        "label",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift"
+      ]
+    },
+    "field": {
+      "behavior": "find",
+      "shape": "cap",
+      "layout": "row",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "leading",
+          "glyph"
+        ],
+        [
+          "query",
+          "label"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-cap",
+        "bu-row",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "find",
+        "text",
+        "cap",
+        "row",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "glyph",
+        "label"
+      ]
+    },
+    "range": {
+      "behavior": "adjust",
+      "shape": "track",
+      "layout": null,
+      "face": [],
+      "slots": [
+        [
+          "slider",
+          "handle"
+        ],
+        [
+          "grip",
+          "disc",
+          "gloss"
+        ]
+      ],
+      "rootClasses": [
+        "rp"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "adjust",
+        "bounded",
+        "track",
+        "handle",
+        "thumb",
+        "disc",
+        "gloss"
+      ]
+    },
+    "tag": {
+      "behavior": "announce",
+      "shape": "cap",
+      "layout": "row",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "message",
+          "beacon"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-cap",
+        "bu-row",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "announce",
+        "reflect",
+        "cap",
+        "row",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "beacon",
+        "dot",
+        "label"
+      ]
+    },
+    "clock": {
+      "behavior": "time",
+      "shape": null,
+      "layout": "stack",
+      "face": [],
+      "slots": [
+        [
+          "time",
+          "number"
+        ],
+        [
+          "date",
+          "label"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-stack"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "time",
+        "reflect",
+        "stack",
+        "number",
+        "label"
+      ]
+    },
+    "dots": {
+      "behavior": "choose",
+      "shape": null,
+      "layout": "row",
+      "face": [],
+      "slots": [
+        [
+          "page[]",
+          "disc",
+          "gloss",
+          "label"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-row"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "choose",
+        "exclusive",
+        "row",
+        "disc",
+        "gloss",
+        "label"
+      ]
+    },
+    "fold": {
+      "behavior": "reveal",
+      "shape": null,
+      "layout": "stack",
+      "face": [],
+      "slots": [
+        [
+          "summary",
+          "cap",
+          "raised",
+          "label"
+        ],
+        [
+          "content",
+          "body"
+        ]
+      ],
+      "rootClasses": [
+        "rp",
+        "bu-stack"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "reveal",
+        "binary",
+        "stack",
+        "cap",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "label",
+        "body"
+      ]
+    },
+    "dock": {
+      "behavior": "destinations",
+      "shape": "arch",
+      "layout": "flanks",
+      "face": [
+        "glass"
+      ],
+      "slots": [
+        [
+          "leading",
+          "medallion"
+        ],
+        [
+          "center",
+          "body"
+        ],
+        [
+          "trailing",
+          "medallion"
+        ]
+      ],
+      "rootClasses": [
+        "rp"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "destinations",
+        "navigate",
+        "arch",
+        "flanks",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "medallion",
+        "disc",
+        "center",
+        "raised",
+        "rim",
+        "lift",
+        "glyph",
+        "body"
+      ]
+    }
+  },
+  "examples": {
+    "mute": {
+      "inspiredBy": [
+        "switch",
+        "pill",
+        "tag"
+      ],
+      "behavior": "latch",
+      "shape": "cap",
+      "layout": "row",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "message",
+          "beacon"
+        ]
+      ],
+      "html": "<button type=\"button\" class=\"rp bu-toggle bu-cap bu-row bu-surface\" aria-pressed=\"false\"><span class=\"bu-dot\" aria-hidden=\"true\"></span>Mute</button>",
+      "setup": "button.addEventListener(\"click\", () => button.setAttribute(\"aria-pressed\", String(button.getAttribute(\"aria-pressed\") !== \"true\")));",
+      "rootClasses": [
+        "rp",
+        "bu-toggle",
+        "bu-cap",
+        "bu-row",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "latch",
+        "binary",
+        "cap",
+        "row",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "beacon",
+        "dot",
+        "label"
+      ]
+    },
+    "unread": {
+      "inspiredBy": [
+        "tile",
+        "tag",
+        "clock"
+      ],
+      "behavior": "announce",
+      "shape": "cap",
+      "layout": "row",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "message",
+          "beacon"
+        ],
+        [
+          "total",
+          "number"
+        ]
+      ],
+      "html": "<span class=\"rp bu-cap bu-row bu-surface\" role=\"status\"><span class=\"bu-dot\" aria-hidden=\"true\"></span>Unread <b class=\"bu-number\">3</b></span>",
+      "rootClasses": [
+        "rp",
+        "bu-cap",
+        "bu-row",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "announce",
+        "reflect",
+        "cap",
+        "row",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "beacon",
+        "dot",
+        "label",
+        "number"
+      ]
+    },
+    "next": {
+      "inspiredBy": [
+        "orb",
+        "tile"
+      ],
+      "behavior": "navigate",
+      "shape": "disc",
+      "layout": "center",
+      "face": [
+        "raised"
+      ],
+      "slots": [
+        [
+          "direction",
+          "glyph"
+        ]
+      ],
+      "html": "<a class=\"rp bu-disc bu-center bu-surface\" href=\"Atlas.html\" aria-label=\"Open Atlas\"><span aria-hidden=\"true\">→</span></a>",
+      "rootClasses": [
+        "rp",
+        "bu-disc",
+        "bu-center",
+        "bu-surface"
+      ],
+      "parts": [
+        "base",
+        "type",
+        "focus",
+        "pulse",
+        "navigate",
+        "disc",
+        "center",
+        "raised",
+        "glass",
+        "film",
+        "gloss",
+        "tint",
+        "rim",
+        "lift",
+        "glyph"
+      ]
+    }
+  }
+}

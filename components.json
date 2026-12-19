@@ -56,7 +56,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/tile"
   },
   {
     "id": "pill",
@@ -102,7 +103,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/pill"
   },
   {
     "id": "switch",
@@ -155,7 +157,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/switch"
   },
   {
     "id": "orb",
@@ -213,7 +216,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/orb"
   },
   {
     "id": "tabs",
@@ -267,7 +271,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/tabs"
   },
   {
     "id": "field",
@@ -313,7 +318,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/field"
   },
   {
     "id": "range",
@@ -364,7 +370,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/range"
   },
   {
     "id": "tag",
@@ -410,7 +417,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/tag"
   },
   {
     "id": "clock",
@@ -459,7 +467,8 @@
       "axes": [
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/clock"
   },
   {
     "id": "dots",
@@ -518,7 +527,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/dots"
   },
   {
     "id": "fold",
@@ -564,7 +574,8 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/fold"
   },
   {
     "id": "dock",
@@ -622,6 +633,7 @@
         "round",
         "pulse"
       ]
-    }
+    },
+    "recipe": "parts.json#/recipes/dock"
   }
 ]
