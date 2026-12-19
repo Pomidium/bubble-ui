@@ -36,3 +36,11 @@
 .rp:is(:focus-within,.bubble-test):not(:hover).rp-range,.rp-range:active{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.rp:is(button,a,select,summary):hover,.rp summary:hover,.rp a:hover,.rp:is(button,a):active{transform:none}}
+
+/* Aqua composition: one translucent window, recessed wells, captions outside. */
+.bu-window{--bu-edge:#edffffb8;--bu-ink:#093d48;background:linear-gradient(180deg,#ffffffb0,transparent 54px),linear-gradient(155deg,#8adbdeda,#71ccc4d9 58%,#63c9bad4);border:2px solid var(--bu-edge);border-radius:26px;box-shadow:0 0 0 1px #24798e61,0 9px 28px #02455424,inset 0 2px 4px #286c8085,inset 0 -2px 2px #267d832b;backdrop-filter:blur(9px);color:var(--bu-ink)}
+.bu-well{position:relative;isolation:isolate;border-radius:23px;background:linear-gradient(#37898499,#54b5b1ba);box-shadow:inset 0 3px 6px #124d5980,inset 0 -3px 6px #155e6555,0 1px 1px #ecffff99}
+.bu-well:before{content:'';position:absolute;inset:4px 5px auto;height:39%;border-radius:20px 20px 48% 48% / 19px 19px 9px 9px;background:linear-gradient(#fffdfaea,#ffffff46);pointer-events:none;z-index:-1}
+.bu-well:is([aria-selected=true],.is-selected){background:linear-gradient(#89eeef,#42bec6);box-shadow:inset 0 0 0 2px #e2ffff,inset 0 -4px 6px #166d788c,0 2px 4px #1e6a7766}
+.bu-well:is([aria-selected=true],.is-selected):after{content:'✓';display:grid;place-items:center;position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(ellipse 70% 45% at 45% 18%,#fffef0cf,transparent),linear-gradient(#d5ff91,#59ee63 75%,#a9ff81);border:1px solid #efffd1;color:#116941;font:700 17px/1 system-ui;box-shadow:0 1px 4px #15564880,inset 0 0 3px #298e52;pointer-events:none}
+.rp-pill{background:var(--film),var(--shine),linear-gradient(#edffff,color-mix(in srgb,#8bf6f5 calc(100% - 39% * var(--g)),transparent) 55%,color-mix(in srgb,#51d8df calc(100% - 55% * var(--g)),transparent));border-color:#dfffff;box-shadow:var(--lift),inset 0 1px 3px #fff,0 2px 2px #21677366;color:#064b6b}
